@@ -2,5 +2,9 @@
  {
   "repo": "sindresorhus/slugify",
   "file": "sindresorhus-slugify.json"
+ },
+ {
+  "repo": "anik05169/vibescore",
+  "file": "anik05169-vibescore.json"
  }
 ]

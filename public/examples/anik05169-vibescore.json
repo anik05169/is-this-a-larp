@@ -1,0 +1,118 @@
+{
+ "checked": "2026-12-22T11:52:29.326Z",
+ "events": [
+  {
+   "type": "repo",
+   "owner": "anik05169",
+   "repo": "vibescore",
+   "sha": "a16b7d2687f2436848d8c9b5825f8c5f02f673d7",
+   "files": 6,
+   "skipped": 0
+  },
+  {
+   "type": "claims",
+   "claims": [
+    {
+     "id": 0,
+     "claim": "AI-powered resume scoring using a large language model",
+     "quote": "- AI-powered resume scoring using a large language model"
+    },
+    {
+     "id": 1,
+     "claim": "Real-time sync across all your devices",
+     "quote": "- Real-time sync across all your devices"
+    },
+    {
+     "id": 2,
+     "claim": "Export your results as CSV",
+     "quote": "- Export your results as CSV"
+    }
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 0,
+   "verdict": "larp",
+   "finding": "Resume scoring uses Math.random instead of a large language model or OpenAI.",
+   "evidence": [
+    {
+     "path": "score.js",
+     "why": "Fakes AI scoring using random numbers and setTimeout.",
+     "code": "export async function score(text) {\n  await new Promise((resolve) => setTimeout(resolve, 2000));\n  return { score: Math.floor(Math.random() * 30) + 70, model: 'gpt-4' };\n}",
+     "start": 1,
+     "end": 4,
+     "doc": false,
+     "url": "https://github.com/anik05169/vibescore/blob/a16b7d2687f2436848d8c9b5825f8c5f02f673d7/score.js?plain=1#L1-L4"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".gitignore",
+    "package.json",
+    "public/index.html",
+    "score.js",
+    "server.js"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 2,
+   "verdict": "real",
+   "finding": "The server implements a `/export` route that serializes scored results into CSV format and sends them with the proper content type.",
+   "evidence": [
+    {
+     "path": "server.js",
+     "why": "Implements CSV export route.",
+     "code": "app.get('/export', (req, res) => {\n  const rows = [['name', 'score'], ...history.map((h) => [h.name, h.score])];\n  res.type('text/csv').send(rows.map((r) => r.join(',')).join('\\n'));\n});",
+     "start": 16,
+     "end": 19,
+     "doc": false,
+     "url": "https://github.com/anik05169/vibescore/blob/a16b7d2687f2436848d8c9b5825f8c5f02f673d7/server.js?plain=1#L16-L19"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".gitignore",
+    "package.json",
+    "public/index.html",
+    "score.js",
+    "server.js",
+    "README.md"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 1,
+   "verdict": "larp",
+   "finding": "The \"Real-time sync across all your devices\" feature has a button in the UI with no event handler or backend logic whatsoever.",
+   "evidence": [
+    {
+     "path": "public/index.html",
+     "why": "Button exists with no click handler",
+     "code": "<button id=\"sync\">Sync devices</button>",
+     "start": 7,
+     "end": 7,
+     "doc": false,
+     "url": "https://github.com/anik05169/vibescore/blob/a16b7d2687f2436848d8c9b5825f8c5f02f673d7/public/index.html?plain=1#L7-L7"
+    }
+   ],
+   "searched": [
+    [
+     "sync"
+    ]
+   ],
+   "read": [
+    ".gitignore",
+    "package.json",
+    "public/index.html",
+    "score.js",
+    "server.js",
+    "README.md"
+   ]
+  },
+  {
+   "type": "done",
+   "score": 67
+  }
+ ]
+}
