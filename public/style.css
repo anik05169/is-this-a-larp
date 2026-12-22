@@ -1,0 +1,60 @@
+:root {
+  --bg: #dce1e3; --panel: #eef1f2; --ink: #14191c; --soft: #4b575d; --line: #a9b4b9;
+  --real: #08683f; --partial: #8a5200; --larp: #c4123f; --unknown: #55616a;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+main { max-width: 68rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem) 3rem; }
+h1 { font-size: clamp(3rem, 11vw, 7rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; }
+header > p { max-width: 34rem; margin: 1.25rem 0 2rem; font-size: 1.2rem; color: var(--soft); }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.field { display: flex; max-width: 42rem; }
+input { flex: 1; min-width: 0; padding: .85rem 1rem; font: 400 1rem var(--mono); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-right: 0; border-radius: 0; }
+button { padding: .85rem 1.4rem; font: 600 1rem "Bricolage Grotesque", system-ui, sans-serif; color: #fff; background: var(--ink); border: 2px solid var(--ink); cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: var(--larp); border-color: var(--larp); }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #1467d6; outline-offset: 2px; }
+.quiet { padding: .35rem .8rem; font-size: .95rem; color: var(--ink); background: none; margin-top: .75rem; }
+.quiet:hover:not(:disabled) { color: #fff; }
+#examples { margin-top: 1rem; color: var(--soft); }
+#examples button { padding: 0 .2rem; margin-right: .6rem; font: 600 .95rem var(--mono); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+#examples button:hover { color: var(--larp); }
+#status { min-height: 1.5rem; margin-top: 1rem; color: var(--soft); }
+#status.error { color: var(--larp); font-weight: 600; }
+
+.total { display: flex; align-items: center; gap: 2rem; margin: 2rem 0 2.5rem; }
+#score { font-size: clamp(4.5rem, 15vw, 9rem); font-weight: 800; line-height: .85; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+#score span { display: block; margin-top: .3em; font-size: .3em; letter-spacing: -.02em; line-height: 1; }
+#score:empty { display: none; }
+h2 { font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+#meta { margin-top: .4rem; color: var(--soft); overflow-wrap: anywhere; }
+
+.columns, #claims > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; }
+.columns { font-weight: 600; padding-bottom: .5rem; }
+#claims { list-style: none; padding: 0; }
+#claims > li { padding: 1.75rem 0; border-top: 2px solid var(--ink); }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+blockquote { margin-top: .6rem; color: var(--soft); overflow-wrap: anywhere; }
+.verdict { display: inline-block; padding: .1rem .7rem; font-weight: 800; font-size: 1.25rem; color: #fff; background: var(--tone); }
+.real { --tone: var(--real); } .partial { --tone: var(--partial); } .larp { --tone: var(--larp); } .unknown { --tone: var(--unknown); }
+.larp .verdict { transform: rotate(-2.5deg); }
+.finding { margin-top: .7rem; }
+figure { margin-top: 1rem; background: var(--panel); }
+figcaption { padding: .5rem .8rem; font-size: .95rem; }
+figcaption a { font: 600 .85rem var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+pre { padding: .7rem .8rem; overflow-x: auto; font: 400 .85rem/1.55 var(--mono); border-top: 1px solid var(--line); tab-size: 2; }
+details { margin-top: 1rem; font-size: .95rem; color: var(--soft); }
+summary { cursor: pointer; }
+.trail { list-style: none; padding: 0; margin-top: .4rem; font: 400 .85rem/1.6 var(--mono); color: var(--soft); overflow-wrap: anywhere; }
+footer { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem; color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 42rem) {
+  .columns { display: none; }
+  #claims > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .total { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .larp .verdict { animation: slap .25s ease-out; }
+  @keyframes slap { from { transform: scale(1.6) rotate(6deg); opacity: 0; } }
+}

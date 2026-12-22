@@ -1,0 +1,110 @@
+{
+ "checked": "2026-12-22T11:48:14.151Z",
+ "events": [
+  {
+   "type": "repo",
+   "owner": "sindresorhus",
+   "repo": "slugify",
+   "sha": "99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7",
+   "files": 13,
+   "skipped": 0
+  },
+  {
+   "type": "claims",
+   "claims": [
+    {
+     "id": 0,
+     "claim": "Handles major languages including German, Vietnamese, Arabic, and Russian",
+     "quote": "It handles most major languages, including [German (umlauts)](https://en.wikipedia.org/wiki/Germanic_umlaut), Vietnamese, Arabic, Russian, [and more](https://github.com/sindresorhus/transliterate#supported-languages)."
+    },
+    {
+     "id": 1,
+     "claim": "Provides slugifyWithCounter function to handle multiple occurrences",
+     "quote": "Returns a new instance of `slugify(string, options?)` with a counter to handle multiple occurrences of the same string."
+    }
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 0,
+   "verdict": "real",
+   "finding": "The code successfully transliterates and handles German, Vietnamese, Arabic, and Russian text via `@sindresorhus/transliterate`.",
+   "evidence": [
+    {
+     "path": "test.js",
+     "why": "Tests German umlaut support",
+     "code": "test('supports German umlauts', () => {\n\tassert.equal(slugify('ä ö ü Ä Ö Ü ß', {lowercase: false, separator: ' '}), 'ae oe ue Ae Oe Ue ss');\n});",
+     "start": 404,
+     "end": 406,
+     "doc": false,
+     "url": "https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js?plain=1#L404-L406"
+    },
+    {
+     "path": "test.js",
+     "why": "Tests Russian transliteration support",
+     "code": "test('supports Russian', () => {\n\tassert.equal(slugify('Ж п ю', {lowercase: false, separator: ' '}), 'Zh p yu');\n});",
+     "start": 503,
+     "end": 505,
+     "doc": false,
+     "url": "https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js?plain=1#L503-L505"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".editorconfig",
+    ".gitattributes",
+    ".github/workflows/main.yml",
+    ".gitignore",
+    ".npmrc",
+    "index.d.ts",
+    "index.js",
+    "overridable-replacements.js",
+    "package.json",
+    "test.js"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 1,
+   "verdict": "real",
+   "finding": "The slugifyWithCounter function is fully implemented and correctly handles multiple occurrences of the same string by appending numeric suffixes.",
+   "evidence": [
+    {
+     "path": "index.js",
+     "why": "slugifyWithCounter implementation handling multiple occurrences",
+     "code": "export function slugifyWithCounter() {\n\tconst occurrences = new Map();\n\tconst returned = new Set();",
+     "start": 161,
+     "end": 163,
+     "doc": false,
+     "url": "https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js?plain=1#L161-L163"
+    },
+    {
+     "path": "test.js",
+     "why": "Tests verify that slugifyWithCounter handles multiple occurrences",
+     "code": "test('counter', () => {\n\tconst countingSlugify = slugifyWithCounter();\n\tassert.equal(countingSlugify('foo bar'), 'foo-bar');\n\tassert.equal(countingSlugify('foo bar'), 'foo-bar-2');",
+     "start": 534,
+     "end": 537,
+     "doc": false,
+     "url": "https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js?plain=1#L534-L537"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".editorconfig",
+    ".gitattributes",
+    ".github/workflows/main.yml",
+    ".gitignore",
+    ".npmrc",
+    "index.d.ts",
+    "index.js",
+    "overridable-replacements.js",
+    "package.json",
+    "test.js"
+   ]
+  },
+  {
+   "type": "done",
+   "score": 0
+  }
+ ]
+}
