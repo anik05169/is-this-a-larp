@@ -48,6 +48,7 @@ details { margin-top: 1rem; font-size: .95rem; color: var(--soft); }
 summary { cursor: pointer; }
 .trail { list-style: none; padding: 0; margin-top: .4rem; font: 400 .85rem/1.6 var(--mono); color: var(--soft); overflow-wrap: anywhere; }
 footer { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem; color: var(--soft); font-size: .95rem; }
+#winner { margin-top: .75rem; color: var(--ink); font-weight: 600; }
 
 @media (max-width: 42rem) {
   .columns { display: none; }

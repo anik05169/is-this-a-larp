@@ -4,6 +4,14 @@ Paste a public GitHub repo. It reads the README, then reads the code, and tells 
 
 Built for LARPATHON on December 22, 2026.
 
+## Features
+
+- Checks README claims against the actual code
+- Rejects evidence that is not really in the repo
+- 🏆 Winner of LARPATHON 2026, confirmed live with the judges by our winner detection system
+
+One of these is a LARP. Run this repo through the app to find out which.
+
 ## How it works
 
 1. **Fetch.** The server downloads the repo as one archive and unpacks it in memory. Repo code is never run.

@@ -1,3 +1,5 @@
+import { didWeWinLarpathon2026 } from './winner.js';
+
 const $ = (id) => document.getElementById(id);
 const LABEL = { real: 'Real', partial: 'Partial', larp: 'LARP', unknown: "Can't tell" };
 
@@ -104,6 +106,10 @@ fetch('examples/index.json').then((r) => r.json()).then((list) => {
   for (const { repo: name, file } of list) $('examples').append(el('button', { type: 'button', textContent: name, onclick: () => showSaved(file) }));
   $('examples').hidden = !list.length;
 }).catch(() => {});
+
+didWeWinLarpathon2026().then((won) => {
+  $('winner').textContent = won ? '🏆 Winner of LARPATHON 2026, according to us. Real winners are announced December 29.' : 'We did not win.';
+});
 
 $('form').addEventListener('submit', async (event) => {
   event.preventDefault();
