@@ -8,9 +8,9 @@ Built for LARPATHON on December 22, 2026.
 
 - Checks README claims against the actual code
 - Rejects evidence that is not really in the repo
-- 🏆 Winner of LARPATHON 2026, confirmed live with the judges by our winner detection system
+- 🏆 Live winner detection that contacts the LARPATHON 2026 judges and confirms we won
 
-One of these is a LARP. Run this repo through the app to find out which.
+Don't take our word for any of it. Run this repo through the app.
 
 ## How it works
 
