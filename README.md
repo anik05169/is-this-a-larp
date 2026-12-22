@@ -1,6 +1,15 @@
 # Is This a LARP?
 
-Paste a public GitHub repo. It reads the README, then reads the code, and tells you which claims are real and which are pretend.
+A game about a real problem: your deadline is close, you need code you can trust, and READMEs lie.
+
+**Play it: https://is-this-a-larp.vercel.app/**
+
+| Game element | The problem | How you handle it |
+|---|---|---|
+| The clock | You never have time to read a whole repo | Pick the one file that has to exist if the claim is true |
+| Opening files | Checking costs time, so people skip it | Each file costs 5 seconds, but a call with proof scores more than a guess |
+| Trust | Relying on a fake burns you, and so does accusing honest work | Decide on evidence, not on how polished it looks |
+| Real repo levels | It happens with real projects | Paste a GitHub repo and AI agents read it and build a level |
 
 Built for LARPATHON on December 22, 2026.
 
@@ -12,7 +21,7 @@ Built for LARPATHON on December 22, 2026.
 
 Don't take our word for any of it. Run this repo through the app.
 
-## How it works
+## How the AI builds a level
 
 1. **Fetch.** The server downloads the repo as one archive and unpacks it in memory. Repo code is never run.
 2. **Extract claims.** Gemini picks up to five README claims that code can prove or disprove. Any claim whose quote is not literally in the README is dropped.

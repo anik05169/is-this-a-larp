@@ -3,45 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is This a LARP?</title>
-<meta name="description" content="Paste a GitHub repo. Find out whether the code does what the README says.">
+<title>Is This a LARP? The game</title>
+<meta name="description" content="Your deadline is close and every README is lying a little. Open the code, find the proof, make the call.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
 </head>
 <body>
 <main>
-  <header>
+  <section id="start">
     <h1>Is this a LARP?</h1>
-    <p>Paste a GitHub repo. We read the README, then read the code, and tell you which parts are pretend.</p>
+    <p class="lead">Your deadline is close and you need code you can trust. Every README says it works. Some of them are pretending.</p>
+    <button id="play" class="big">Start the clock</button>
+    <ul class="rules">
+      <li><b>Open a file</b> to look for proof. Each one costs 5 seconds.</li>
+      <li><b>Call it</b> Legit or LARP. A right call wins back 4 seconds.</li>
+      <li><b>Trust a fake</b> and you lose 35 trust. <b>Accuse honest work</b> and you lose 50.</li>
+    </ul>
     <form id="form">
-      <label for="url">Public GitHub repo</label>
+      <label for="url">Or play a real GitHub repo. AI agents read it and build the level.</label>
       <div class="field">
-        <input id="url" name="url" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-        <button id="go">Check it</button>
+        <input id="url" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button id="go">Build level</button>
       </div>
     </form>
-    <p id="examples" hidden>Or open a saved result: </p>
-  </header>
-  <p id="status" role="status"></p>
-  <section id="report" hidden>
-    <div class="total">
-      <p id="score"></p>
-      <div>
-        <h2 id="headline"></h2>
-        <p id="meta"></p>
-        <button id="copy" class="quiet" hidden>Copy result</button>
-      </div>
+    <p id="saved" hidden>Ready to play: </p>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="hud">
+      <div><span id="clock"></span><small>to deadline</small></div>
+      <div class="trust"><small>Trust</small><div class="bar"><i id="trust"></i></div></div>
+      <div><span id="points"></span><small id="count"></small></div>
     </div>
-    <div class="columns" aria-hidden="true"><span>The README says</span><span>The code does</span></div>
-    <ol id="claims"></ol>
+    <p id="project"></p>
+    <h2 id="claim" tabindex="-1"></h2>
+    <div id="tabs"></div>
+    <pre id="code" tabindex="0"></pre>
+    <div id="calls">
+      <button id="legit">Legit</button>
+      <button id="larp">LARP</button>
+    </div>
+    <div id="result" role="status" hidden>
+      <p id="verdict"></p>
+      <p id="why"></p>
+      <button id="next" class="big">Next claim</button>
+    </div>
+    <p class="keys">Keys: 1 to 3 open files, G for Legit, L for LARP, Enter for next</p>
+  </section>
+
+  <section id="end" hidden>
+    <h2 id="ending" tabindex="-1"></h2>
+    <p id="endscore"></p>
+    <p id="tip" class="lead"></p>
+    <button id="again" class="big">Play again</button>
+    <button id="home" class="quiet">Choose a real repo</button>
   </section>
 </main>
-<footer>AI agents pick the verdicts and can be wrong. Every quoted line is checked against the repo by ordinary code.
+<footer>The built-in projects are made up. Real repo levels use AI verdicts, which can be wrong. <a href="check.html">See the full repo checker</a>
   <p id="winner">Checking whether we won LARPATHON 2026…</p>
 </footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>

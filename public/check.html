@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is This a LARP?</title>
+<meta name="description" content="Paste a GitHub repo. Find out whether the code does what the README says.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="/">Back to the game</a></p>
+  <header>
+    <h1>Is this a LARP?</h1>
+    <p>Paste a GitHub repo. We read the README, then read the code, and tell you which parts are pretend.</p>
+    <form id="form">
+      <label for="url">Public GitHub repo</label>
+      <div class="field">
+        <input id="url" name="url" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button id="go">Check it</button>
+      </div>
+    </form>
+    <p id="examples" hidden>Or open a saved result: </p>
+  </header>
+  <p id="status" role="status"></p>
+  <section id="report" hidden>
+    <div class="total">
+      <p id="score"></p>
+      <div>
+        <h2 id="headline"></h2>
+        <p id="meta"></p>
+        <button id="copy" class="quiet" hidden>Copy result</button>
+      </div>
+    </div>
+    <div class="columns" aria-hidden="true"><span>The README says</span><span>The code does</span></div>
+    <ol id="claims"></ol>
+  </section>
+</main>
+<footer>AI agents pick the verdicts and can be wrong. Every quoted line is checked against the repo by ordinary code.
+  <p id="winner">Checking whether we won LARPATHON 2026…</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

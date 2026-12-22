@@ -1,0 +1,39 @@
+.lead { max-width: 36rem; margin: 1.25rem 0 1.75rem; font-size: 1.25rem; color: var(--soft); }
+.big { font-size: 1.3rem; padding: 1rem 1.8rem; background: var(--larp); border-color: var(--larp); }
+.big:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+.rules { list-style: none; padding: 0; margin: 2rem 0 2.5rem; display: grid; gap: .4rem; }
+#saved { margin-top: 1rem; color: var(--soft); }
+#saved button { padding: 0 .2rem; margin-right: .6rem; font: 600 .95rem var(--mono); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+a { color: inherit; }
+main:has(#game:not([hidden])) { padding-top: 1.5rem; }
+.hud { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.hud span { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.hud small { color: var(--soft); font-size: .95rem; }
+.low { color: var(--larp); }
+.bar { height: 1.1rem; background: #fff; border: 2px solid var(--ink); }
+.bar i { display: block; height: 100%; background: var(--real); transition: width .3s; }
+.bar i.low { background: var(--larp); }
+#project { margin-top: 1.5rem; font: 600 .95rem var(--mono); color: var(--soft); overflow-wrap: anywhere; }
+#claim { font-size: clamp(1.6rem, 4.5vw, 2.6rem); margin: .3rem 0 1.25rem; outline: 0; }
+#tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+#tabs button { font: 600 .9rem var(--mono); padding: .55rem .8rem; color: var(--ink); background: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#tabs button:hover:not(:disabled) { color: #fff; }
+#tabs button.open { background: var(--panel); border-bottom-color: var(--panel); }
+#tabs button.open:hover { color: var(--ink); }
+#code { min-height: 11rem; max-height: 22rem; overflow: auto; margin-top: -2px; padding: 1rem; font-size: .95rem; background: var(--panel); border: 2px solid var(--ink); }
+#calls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+#calls button { font-size: 1.5rem; font-weight: 800; padding: 1rem; }
+#legit { background: var(--real); border-color: var(--real); }
+#larp { background: var(--larp); border-color: var(--larp); }
+#calls button:hover { background: var(--ink); border-color: var(--ink); }
+#result { margin-top: 1rem; }
+#verdict { font-size: 1.6rem; font-weight: 800; }
+#verdict.good { color: var(--real); } #verdict.bad { color: var(--larp); }
+#why { margin: .3rem 0 1rem; max-width: 44rem; }
+.keys { margin-top: 1.25rem; font-size: .95rem; color: var(--soft); }
+#ending { font-size: clamp(2.4rem, 8vw, 5rem); line-height: .95; letter-spacing: -.04em; outline: 0; }
+#endscore { margin-top: 1rem; font-size: 1.3rem; font-weight: 600; }
+#end .quiet { margin-left: .75rem; font-size: 1.1rem; padding: 1rem 1.2rem; }
+.back { margin-bottom: 1rem; }
+[hidden] { display: none !important; }
+@media (max-width: 42rem) { .keys { display: none; } .hud { gap: 1rem; } .hud span { font-size: 1.8rem; } #end .quiet { margin: .75rem 0 0; display: block; } }
