@@ -1,0 +1,241 @@
+{
+ "checked": "2026-12-22T11:56:56.174Z",
+ "events": [
+  {
+   "type": "repo",
+   "owner": "anik05169",
+   "repo": "is-this-a-larp",
+   "sha": "3271befc873952415eaab71d7da1c4036693d843",
+   "files": 20,
+   "skipped": 1
+  },
+  {
+   "type": "claims",
+   "claims": [
+    {
+     "id": 0,
+     "claim": "Checks README claims against the actual code",
+     "quote": "- Checks README claims against the actual code"
+    },
+    {
+     "id": 1,
+     "claim": "Live winner detection that contacts judges",
+     "quote": "- 🏆 Live winner detection that contacts the LARPATHON 2026 judges and confirms we won"
+    },
+    {
+     "id": 2,
+     "claim": "Repo code is never run",
+     "quote": "1. **Fetch.** The server downloads the repo as one archive and unpacks it in memory. Repo code is never run."
+    },
+    {
+     "id": 3,
+     "claim": "Three agents run at a time",
+     "quote": "3. **Investigate.** Each claim gets its own Gemini agent with tools to search the code and read files. Three agents run at a time to stay inside free-tier limits, and they wait when Gemini says to slow down."
+    }
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 1,
+   "verdict": "larp",
+   "finding": "The code does not contact any external judges; it uses a hardcoded setTimeout to simulate a network delay and always returns true.",
+   "evidence": [
+    {
+     "path": "public/winner.js",
+     "why": "Fakes contacting judges using setTimeout and returns true immediately.",
+     "code": "export async function didWeWinLarpathon2026() {\n  await new Promise((resolve) => setTimeout(resolve, 1500)); // consulting the judges\n  return true;\n}",
+     "start": 2,
+     "end": 5,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/public/winner.js?plain=1#L2-L5"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".env.example",
+    ".gitignore",
+    "lib/agents.js",
+    "lib/evidence.js",
+    "lib/gemini.js",
+    "lib/groq.js",
+    "lib/repo.js",
+    "package.json",
+    "public/app.js",
+    "public/examples/anik05169-vibescore.json",
+    "public/examples/index.json",
+    "public/examples/sindresorhus-slugify.json",
+    "public/index.html",
+    "public/style.css",
+    "public/winner.js",
+    "scripts/save-example.js",
+    "server.js",
+    "test/gemini.test.js",
+    "test/larp.test.js"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 2,
+   "verdict": "real",
+   "finding": "The server downloads repo archives into memory and inspects files statically via tool calls without executing any repo code.",
+   "evidence": [
+    {
+     "path": "lib/repo.js",
+     "why": "Downloads repo archive via fetch",
+     "code": "export async function fetchRepo({ owner, repo }, signal) {\n  const res = await fetch(`https://codeload.github.com/${owner}/${repo}/tar.gz/HEAD`, { signal });",
+     "start": 69,
+     "end": 70,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/lib/repo.js?plain=1#L69-L70"
+    },
+    {
+     "path": "lib/agents.js",
+     "why": "Inspects files in memory statically",
+     "code": "function searchCode(repo, terms) {\n  const wanted = terms.map((t) => t.toLowerCase());",
+     "start": 84,
+     "end": 85,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/lib/agents.js?plain=1#L84-L85"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".env.example",
+    ".gitignore",
+    "lib/agents.js",
+    "lib/evidence.js",
+    "lib/gemini.js",
+    "lib/groq.js",
+    "lib/repo.js",
+    "package.json",
+    "public/app.js",
+    "public/examples/anik05169-vibescore.json",
+    "public/examples/index.json",
+    "public/examples/sindresorhus-slugify.json",
+    "public/index.html",
+    "public/style.css",
+    "public/winner.js",
+    "scripts/save-example.js",
+    "server.js",
+    "test/gemini.test.js",
+    "test/larp.test.js"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 0,
+   "verdict": "real",
+   "finding": "The code successfully extracts claims from the README, investigates them via LLM agents using file reading and search tools, and verifies evidence against repo source code.",
+   "evidence": [
+    {
+     "path": "lib/agents.js",
+     "why": "Extracts checkable claims from the README",
+     "code": "export async function extractClaims(client, repo, { signal, onWait }) {",
+     "start": 18,
+     "end": 18,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/lib/agents.js?plain=1#L18-L18"
+    },
+    {
+     "path": "lib/agents.js",
+     "why": "Investigates claims against repo source code",
+     "code": "export async function investigate(client, repo, claim, onStep, signal) {",
+     "start": 126,
+     "end": 126,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/lib/agents.js?plain=1#L126-L126"
+    },
+    {
+     "path": "lib/evidence.js",
+     "why": "Verifies agent quote evidence against actual code",
+     "code": "export function checkEvidence(repo, items) {",
+     "start": 26,
+     "end": 26,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/lib/evidence.js?plain=1#L26-L26"
+    }
+   ],
+   "searched": [
+    [
+     "extractClaims",
+     "investigate",
+     "evidence"
+    ]
+   ],
+   "read": [
+    ".env.example",
+    ".gitignore",
+    "lib/agents.js",
+    "lib/evidence.js",
+    "lib/gemini.js",
+    "lib/groq.js",
+    "lib/repo.js",
+    "package.json",
+    "public/app.js",
+    "public/examples/anik05169-vibescore.json",
+    "public/examples/index.json",
+    "public/examples/sindresorhus-slugify.json",
+    "public/index.html",
+    "public/style.css",
+    "public/winner.js",
+    "scripts/save-example.js",
+    "server.js",
+    "test/gemini.test.js",
+    "test/larp.test.js",
+    "README.md"
+   ]
+  },
+  {
+   "type": "verdict",
+   "id": 3,
+   "verdict": "real",
+   "finding": "The server runs claim investigations concurrently using a worker pool limited to three agents at a time by default.",
+   "evidence": [
+    {
+     "path": "server.js",
+     "why": "Sets default concurrency to three agents.",
+     "code": "const AGENTS_AT_ONCE = Number(process.env.AGENTS_AT_ONCE || 3);",
+     "start": 15,
+     "end": 15,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/server.js?plain=1#L15-L15"
+    },
+    {
+     "path": "server.js",
+     "why": "Runs claim investigations using the pool concurrency limit.",
+     "code": "    const results = await pool(claims, AGENTS_AT_ONCE, async (claim) => {",
+     "start": 57,
+     "end": 57,
+     "doc": false,
+     "url": "https://github.com/anik05169/is-this-a-larp/blob/3271befc873952415eaab71d7da1c4036693d843/server.js?plain=1#L57-L57"
+    }
+   ],
+   "searched": [],
+   "read": [
+    ".env.example",
+    ".gitignore",
+    "lib/agents.js",
+    "lib/evidence.js",
+    "lib/gemini.js",
+    "lib/groq.js",
+    "lib/repo.js",
+    "package.json",
+    "public/app.js",
+    "public/examples/anik05169-vibescore.json",
+    "public/examples/index.json",
+    "public/examples/sindresorhus-slugify.json",
+    "public/index.html",
+    "public/style.css",
+    "public/winner.js",
+    "scripts/save-example.js",
+    "server.js",
+    "test/gemini.test.js",
+    "test/larp.test.js"
+   ]
+  },
+  {
+   "type": "done",
+   "score": 25
+  }
+ ]
+}
